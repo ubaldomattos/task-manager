@@ -7,7 +7,7 @@ Branch de trabalho: `feature/android-app`. A branch `main` não é alterada dura
 | Etapa | Situação |
 |---|---|
 | 1. Análise e planejamento | Concluída e aprovada |
-| 2. Preparação | Em andamento: aguardando instalação do Android SDK |
+| 2. Preparação | Pausada: aguardando a instalação do Android Studio e do SDK na unidade E: e a aprovação da TI |
 | 3. Implementação | Não iniciada |
 | 4. Testes | Não iniciada |
 | 5. Geração do APK | Não iniciada |
@@ -29,10 +29,10 @@ Se a versão Android não puder ser concluída, o projeto volta a ser exatamente
 
 1. Todo o trabalho fica na branch `feature/android-app`. Ela não é mesclada na `main` antes da aprovação final.
 2. Para desfazer, basta não mesclar e apagar a branch, local e remota: `git branch -D feature/android-app` e `git push origin --delete feature/android-app`.
-3. As ferramentas instaladas nesta máquina ficam em pastas do usuário e podem ser removidas sem afetar o resto do sistema:
+3. As ferramentas instaladas nesta máquina podem ser removidas sem afetar o resto do sistema:
    - Node 24 portátil: `%LOCALAPPDATA%\Programs\node-v24.23.0-win-x64`;
-   - Android SDK: `%LOCALAPPDATA%\Android\Sdk`;
-   - cache e configuração de proxy do Gradle: `%USERPROFILE%\.gradle`.
+   - Android Studio, SDK, caches do Studio, do Gradle e do npm: tudo dentro de `E:\Android` (ver seção 10);
+   - variável de usuário `GRADLE_USER_HOME`, que deve ser removida junto com a pasta.
 
 ## 1. Diagnóstico da arquitetura atual
 
@@ -137,8 +137,9 @@ As regras de validação passam a existir em Java (web) e em JavaScript (Android
 |---|---|---|
 | JDK 21.0.2 | OK | Compatível com o Android Gradle Plugin atual |
 | Node.js | Node 16 global (mantido); Node 24.23.0 LTS portátil instalado para o Android | Nenhuma |
-| Android Studio | Instalado 2023.1, antigo para o AGP atual | Usuário atualiza (ver seção 10) |
-| Android SDK / `adb` | Não instalado | Usuário instala (ver seção 10) |
+| Android Studio | O 2023.1 instalado em `C:\Program Files` é antigo para o AGP atual e não será usado | Usuário extrai a versão ZIP atual em `E:\Android` (ver seção 10) |
+| Android SDK / `adb` | Não instalado | Usuário instala em `E:\Android\Sdk` (ver seção 10) |
+| Espaço em disco | C: com cerca de 5 GB livres; E: com cerca de 50 GB | Tudo o que é grande vai para `E:\Android` |
 | Celular | Do usuário, com depuração USB | Ver seção 10 |
 | Proxy | Sem configuração para npm e Gradle | Configurar `proxy.prodemge.gov.br:8080` fora do repositório |
 
@@ -201,4 +202,27 @@ O ícone parte do `favicon.svg`: versão vetorial para o ícone adaptativo e PNG
 
 ## 10. Preparação do ambiente (pelo usuário)
 
-Os passos estão nas instruções entregues junto com este plano e serão incorporados ao `docs/ANDROID.md` na Etapa 5.
+O disco C: tem pouco espaço livre (cerca de 5 GB). Por isso, tudo o que é grande fica na unidade E: (NTFS, cerca de 50 GB livres), na pasta `E:\Android`. O espaço estimado é de 10 a 12 GB.
+
+| Item | Caminho | Tamanho aproximado |
+|---|---|---|
+| Android Studio (ZIP extraído) | `E:\Android\android-studio` | 3,5 GB |
+| Configuração e caches do Studio | `E:\Android\studio\config` e `E:\Android\studio\system` | 1 a 3 GB |
+| Android SDK | `E:\Android\Sdk` | 2 a 3 GB |
+| Cache do Gradle | `E:\Android\gradle` (variável `GRADLE_USER_HOME`) | 2 a 4 GB |
+| Cache do npm | `E:\Android\npm-cache` (definido nos comandos do projeto) | menos de 0,5 GB |
+
+Passos:
+
+1. Baixar o arquivo **Windows (64-bit) zip** do Android Studio em https://developer.android.com/studio#downloads, salvando direto em `E:\Android`.
+2. Extrair o ZIP em `E:\Android`, criando `E:\Android\android-studio`. Depois, apagar o ZIP.
+3. Editar `E:\Android\android-studio\bin\idea.properties` e acrescentar no final:
+   ```
+   idea.config.path=E:/Android/studio/config
+   idea.system.path=E:/Android/studio/system
+   ```
+4. Criar a variável de ambiente **do usuário** `GRADLE_USER_HOME` com o valor `E:\Android\gradle`. Use o menu Iniciar, opção "Editar as variáveis de ambiente para sua conta", que não exige administrador.
+5. Executar `E:\Android\android-studio\bin\studio64.exe`. Se o Windows bloquear, é uma restrição da TI.
+6. No assistente: proxy manual HTTP `proxy.prodemge.gov.br`, porta `8080`; instalação **Custom**; pasta do SDK `E:\Android\Sdk`; marcar Android SDK, SDK Platform (a mais recente) e Platform-Tools; desmarcar o emulador e o Android Virtual Device.
+7. Em **More Actions > SDK Manager > SDK Tools**, marcar Android SDK Build-Tools e Android SDK Command-line Tools (latest).
+8. Celular: ativar as Opções do desenvolvedor (tocar 7 vezes em "Número da versão") e a Depuração USB; conectar com cabo de dados e autorizar o computador.
