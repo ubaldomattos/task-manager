@@ -7,8 +7,8 @@ Branch de trabalho: `feature/android-app`. A branch `main` não é alterada dura
 | Etapa | Situação |
 |---|---|
 | 1. Análise e planejamento | Concluída e aprovada |
-| 2. Preparação | Pausada: aguardando a instalação do Android Studio e do SDK na unidade E: e a aprovação da TI |
-| 3. Implementação | Não iniciada |
+| 2. Preparação | Em andamento: projeto Capacitor criado, build do APK funcionando pelo proxy; aguardando o teste da prova de conceito no celular |
+| 3. Implementação | Em andamento: regras, SQL, migrações e `api.js` Android escritos e testados no computador (56 testes JavaScript e 26 casos de paridade no JUnit) |
 | 4. Testes | Não iniciada |
 | 5. Geração do APK | Não iniciada |
 
@@ -18,7 +18,7 @@ Branch de trabalho: `feature/android-app`. A branch `main` não é alterada dura
 |---|---|
 | D1 | O Node 16 continua como versão padrão do sistema, porque outro projeto depende dele. O Android usa um Node 24 LTS portátil em `%LOCALAPPDATA%\Programs\node-v24.23.0-win-x64`, chamado só pelos comandos deste projeto. |
 | D2 | O Android Studio e o Android SDK serão instalados pelo usuário, sem administrador. Se não for possível, o trabalho aguarda liberação da TI. |
-| D3 | Os testes rodam em um celular Android do usuário, com depuração USB. Não há emulador. |
+| D3 | Os testes no aparelho rodam em um Samsung Galaxy A07 (SM-A075M, Android 17, One UI 9.0) do usuário. Não há emulador. O Kiro roda em uma máquina acessada por área de trabalho remota, sem acesso ao USB do celular. Por isso, o APK é gerado nesta máquina, enviado por e-mail (compactado em `.zip` se o anexo `.apk` for bloqueado) e instalado pelo usuário, que executa um roteiro de testes manual. A automação via `adb` sai do plano. |
 | D4 | Os ajustes para toque ficam no CSS compartilhado, dentro de `@media (pointer: coarse)`. Isso melhora a versão web em celulares e não afeta o desktop, que usa `pointer: fine`. |
 | D5 | O backup automático do Android fica ativo (`android:allowBackup="true"`), permitindo restaurar as tarefas ao trocar de celular. |
 | D6 | O teste de paridade de regras é adicionado aos testes da versão web (`task-rules-cases.json` e um teste JUnit). Só acrescenta testes; não altera código de produção. |
@@ -199,6 +199,16 @@ O ícone parte do `favicon.svg`: versão vetorial para o ícone adaptativo e PNG
 | R7 | Backup em nuvem (D5) leva os dados à conta Google do usuário | Aceito pela decisão D5 |
 | R8 | Datas de auditoria usam a hora local do aparelho | Mesmo comportamento da web |
 | R9 | Desinstalar apaga os dados; não há exportação | Fora do escopo; exportação só com aprovação |
+| R10 | O `@capacitor/cli` 8.6.3 (e também o 9.x) depende do `tar` 7.x, que tem vulnerabilidades de severidade alta | O `package.json` força o `tar` 8.1.5 (`overrides`). `npm audit` sem vulnerabilidades e `cap sync` validado. O `tar` só roda no computador de desenvolvimento e não entra no APK |
+
+## Registro da Etapa 2
+
+- Versões: Capacitor 8.6.3 (`core`, `cli`, `android`), `@capacitor/app` 8.1.2 e `@capacitor-community/sqlite` 8.1.1. O Capacitor 9 foi descartado porque o plugin SQLite mais recente foi feito para o Capacitor 8.
+- O npm deste projeto usa o registro público `registry.npmjs.org`. O `package-lock.json` não pode apontar para registros internos, porque o repositório é público.
+- O projeto nativo usa `minSdk` 24 (Android 7) e `targetSdk`/`compileSdk` 36. O Gradle baixou sozinho, pelo proxy, a plataforma 36 e o Build-Tools 35.
+- A permissão `INTERNET` foi removida do manifesto: o aplicativo não tem acesso à rede.
+- O plugin SQLite embute a biblioteca SQLCipher. O APK de debug tem cerca de 12,6 MB (8,5 MB compactado em `.zip`).
+- Prova de conceito (`android-app/poc`): página que valida no celular o acesso aos plugins sem bundler (R2), as áreas seguras (R3), a versão do WebView (R4), a gravação e a persistência no SQLite, as restrições `CHECK` e o botão Voltar. A pasta será removida depois da validação.
 
 ## 10. Preparação do ambiente (pelo usuário)
 

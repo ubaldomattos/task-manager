@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Task Manager - prova de conceito</title>
+    <style>
+        body {
+            margin: 0;
+            padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px);
+            font-family: system-ui, sans-serif;
+            background: #f3f5fa;
+            color: #1b1f2a;
+        }
+        h1 { font-size: 1.2rem; margin: 0 0 4px; }
+        p { margin: 0 0 12px; color: #566075; font-size: 0.9rem; }
+        ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+        li { background: #fff; border: 1px solid #dbe0ea; border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; overflow-wrap: anywhere; }
+        .ok::before { content: "OK  "; color: #2b8a3e; font-weight: 700; }
+        .fail::before { content: "FALHA  "; color: #c92a2a; font-weight: 700; }
+        .info::before { content: "INFO  "; color: #3b5bdb; font-weight: 700; }
+        button { margin-top: 12px; width: 100%; min-height: 48px; font-size: 1rem; border-radius: 8px; border: 0; background: #3b5bdb; color: #fff; }
+    </style>
+    <script type="module" src="poc.js"></script>
+</head>
+<body>
+<h1>Prova de conceito - Android</h1>
+<p>Tire uma captura desta tela e envie. Depois, feche o app, abra de novo e envie outra captura.</p>
+<ul id="results"></ul>
+<button id="back-test" type="button">Testar o botão Voltar</button>
+</body>
+</html>

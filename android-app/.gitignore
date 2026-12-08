@@ -1,0 +1,11 @@
+# Dependencias e pasta gerada pelo build da interface
+node_modules/
+www/
+
+# Chave de assinatura e senhas: nunca versionar
+*.jks
+*.keystore
+keystore.properties
+
+# Logs
+*.log

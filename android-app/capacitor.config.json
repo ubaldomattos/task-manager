@@ -1,0 +1,10 @@
+{
+  "appId": "br.com.taskmanager.app",
+  "appName": "Task Manager",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorSQLite": {
+      "androidIsEncryption": false
+    }
+  }
+}
