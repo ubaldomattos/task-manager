@@ -1,0 +1,35 @@
+{
+  "_comment": "Casos de regra compartilhados entre a versão web (TaskRulesParityTest, JUnit) e a versão Android (android-app/test, node --test). Um valor {\"repeat\": s, \"times\": n} representa s repetido n vezes.",
+  "domainTitle": [
+    { "input": "Comprar pão", "expected": "Comprar pão" },
+    { "input": "  Comprar pão  ", "expected": "Comprar pão" },
+    { "input": "\tLinha\n", "expected": "Linha" },
+    { "input": "\u2003Espaço largo\u2003", "expected": "Espaço largo" },
+    { "input": "\u00a0sem quebra\u00a0", "expected": "\u00a0sem quebra\u00a0" },
+    { "input": { "repeat": "a", "times": 120 }, "expected": { "repeat": "a", "times": 120 } },
+    { "input": "", "error": "O título da tarefa é obrigatório." },
+    { "input": "   ", "error": "O título da tarefa é obrigatório." },
+    { "input": null, "error": "O título da tarefa é obrigatório." },
+    { "input": "\u2003", "error": "O título da tarefa é obrigatório." },
+    { "input": { "repeat": "a", "times": 121 }, "error": "O título deve ter no máximo 120 caracteres." }
+  ],
+  "domainDescription": [
+    { "input": null, "expected": null },
+    { "input": "", "expected": null },
+    { "input": "   ", "expected": null },
+    { "input": "\n\t", "expected": null },
+    { "input": " na padaria ", "expected": "na padaria" },
+    { "input": "\u00a0", "expected": "\u00a0" },
+    { "input": "linha 1\nlinha 2", "expected": "linha 1\nlinha 2" },
+    { "input": { "repeat": "b", "times": 1000 }, "expected": { "repeat": "b", "times": 1000 } },
+    { "input": { "repeat": "b", "times": 1001 }, "error": "A descrição deve ter no máximo 1000 caracteres." }
+  ],
+  "createRequest": [
+    { "request": { "title": "Tarefa", "description": null, "scheduledDate": "2025-03-10" }, "errors": {} },
+    { "request": { "title": "\u2003", "description": null, "scheduledDate": "2025-03-10" }, "errors": {} },
+    { "request": { "title": "  ", "description": null, "scheduledDate": "2025-03-10" }, "errors": { "title": "O título é obrigatório." } },
+    { "request": { "title": null, "description": null, "scheduledDate": null }, "errors": { "title": "O título é obrigatório.", "scheduledDate": "A data da tarefa é obrigatória." } },
+    { "request": { "title": { "repeat": "a", "times": 121 }, "description": null, "scheduledDate": "2025-03-10" }, "errors": { "title": "O título deve ter no máximo 120 caracteres." } },
+    { "request": { "title": "Tarefa", "description": { "repeat": "b", "times": 1001 }, "scheduledDate": "2025-03-10" }, "errors": { "description": "A descrição deve ter no máximo 1000 caracteres." } }
+  ]
+}
