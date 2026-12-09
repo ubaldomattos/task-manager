@@ -1,0 +1,30 @@
+/*
+ * Ajustes exclusivos do aplicativo Android (carregado depois de styles.css).
+ * Mantém o conteúdo fora das barras do sistema quando o Android desenha a
+ * interface de borda a borda (edge-to-edge). Sem barras sobrepostas, env()
+ * vale 0 e nada muda.
+ */
+
+.app-header {
+    padding-top: env(safe-area-inset-top);
+}
+
+.app-header__inner,
+.layout {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.layout {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+
+.toasts {
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+/* Sem o retângulo azul que o WebView desenha ao tocar; o foco visível continua. */
+button,
+.day {
+    -webkit-tap-highlight-color: transparent;
+}

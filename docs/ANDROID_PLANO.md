@@ -8,7 +8,7 @@ Branch de trabalho: `feature/android-app`. A branch `main` não é alterada dura
 |---|---|
 | 1. Análise e planejamento | Concluída e aprovada |
 | 2. Preparação | Em andamento: projeto Capacitor criado, build do APK funcionando pelo proxy; aguardando o teste da prova de conceito no celular |
-| 3. Implementação | Em andamento: regras, SQL, migrações e `api.js` Android escritos e testados no computador (56 testes JavaScript e 26 casos de paridade no JUnit) |
+| 3. Implementação | Concluída no computador: `api.js` Android ligado à interface real, ajustes de toque (CSS compartilhado), áreas seguras, botão Voltar, ícone e tela de abertura. 62 testes JavaScript e 78 testes JUnit (52 originais e 26 de paridade) passando. Aguardando validação no celular |
 | 4. Testes | Não iniciada |
 | 5. Geração do APK | Não iniciada |
 

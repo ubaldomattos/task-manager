@@ -27,6 +27,12 @@ A aplicação é um único arquivo executável Java. O banco de dados (SQLite) �
 |---|---|
 | ![Modo escuro](docs/imagens/desktop-escuro.png) | ![Celular](docs/imagens/celular.png) |
 
+## Aplicativo Android
+
+O Task Manager também pode ser instalado no Android por um arquivo APK, sem a Play Store. O aplicativo funciona totalmente offline, com as tarefas gravadas em um banco SQLite no próprio celular. Ele usa a mesma interface, o mesmo esquema de banco e as mesmas regras da versão web.
+
+Como gerar, instalar e atualizar: [docs/ANDROID.md](docs/ANDROID.md).
+
 ## Tecnologias
 
 | Camada | Tecnologia |
@@ -127,7 +133,7 @@ Os erros seguem o formato Problem Details (RFC 9457), com mensagens em portuguê
 ./mvnw test             # Windows: mvnw.cmd test
 ```
 
-A suíte tem 52 testes:
+A suíte tem 78 testes:
 
 - **Domínio** (`TaskTest`): regras da entidade, como normalização do título, limites de tamanho e conclusão.
 - **Serviço** (`TaskServiceImplTest`): casos de uso com o repositório simulado por Mockito.
@@ -135,11 +141,13 @@ A suíte tem 52 testes:
 - **Endpoints** (`TaskControllerTest`): status HTTP, validação e formato dos erros com MockMvc.
 - **Fluxo completo** (`TaskFlowIntegrationTest`): cadastro, edição, conclusão e exclusão pela API, com a aplicação inteira.
 - **Banco de dados** (`DatabasePersistenceTest`): criação automática do banco e preservação dos dados após reiniciar a aplicação.
+- **Paridade com o Android** (`TaskRulesParityTest`): executa os casos de `src/test/resources/task-rules-cases.json`, que também são testados pelo aplicativo Android, para as regras das duas versões não divergirem.
 
 Cada teste de integração usa um arquivo SQLite próprio em `target/test-databases/`.
 
 ## Documentação
 
+- [Aplicativo Android](docs/ANDROID.md) e [roteiro de testes no celular](docs/ANDROID_TESTES.md)
 - [Requisitos](docs/REQUISITOS.md)
 - [Arquitetura](docs/ARQUITETURA.md)
 - [Manual de instalação](docs/INSTALACAO.md)
